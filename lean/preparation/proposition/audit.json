@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 只有唯一的空行函数，所以任意由正行组成的印本点组可唯一延拓。",
+      "clause": "arbitrary-triangular-array",
+      "conclusion": "任意满足两项前提的整张数组都须有可在许多行复用的内点和常数。",
+      "definitions": "Fin n 恰有 n 个元素。把它们的编号各加一即可对应印本第 n 行的编号。",
+      "dependencies": "印本第 67 页以各正整数规模的点组为输入，第 68 页用 every point group 量化。",
+      "hypotheses": "两个前提分别约束各行互异和每个节点处于闭区间，行内条件容许不同的行任意取值。",
+      "nonvacuity": "每个正行可取编号 i 的节点为 (i+1)/(n+1)。这些点互异且都在开区间内。",
+      "quantifiers": "外层对整个依赖函数 X 全称量化。给定行号 n，X n 才有对应的 n 个索引。",
+      "scope_and_credit": "固定 Zenodo 桥接声明同样量化三角阵列。索引的单一无限序列初段构成其中一个子类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点本身允许作为节点。单节点行满足单射，空行的两项条件自动成立。",
+      "clause": "distinct-nodes-in-closed-interval",
+      "conclusion": "保留下来的每个拉格朗日因子的分母均为两个不同节点之差，因此非零。",
+      "definitions": "Function.Injective 规定不同索引映到不同值。Set.Icc 保留负一和正一两个端点。",
+      "dependencies": "印本第 67 页点组定义给出两端的非严格界。归档 Interpolation.lean 的 Nodes 结构使用同样条件。",
+      "hypotheses": "将任意互异行升序排列就满足印本的行内严格递增记号。重标可逐行独立完成。",
+      "nonvacuity": "行可取 n 个等距内点。两节点行也可选负一和正一，表明闭区间有实际含义。",
+      "quantifiers": "对每个 n 检查单射，对每个 n 和该行的每个 i 检查闭区间归属。",
+      "scope_and_credit": "节点互异和闭区间来自原印本。题面将有序编号推广到等价的任意有限编号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单节点行的空积为一。若评估点碰巧等于一节点，则其基函数取一，其余取零。",
+      "clause": "lagrange-products-and-lebesgue-sum",
+      "conclusion": "对基函数值先取绝对值再求和，得到与题面相同的勒贝格函数，供严格不等式比较。",
+      "definitions": "分子是评估点减第 j 个节点，分母是第 k 个节点减第 j 个节点。绝对值包住整个基函数。",
+      "dependencies": "印本第 65 页由节点多项式写出基函数。消去公共因子并作多项式延拓得到显式乘积。",
+      "hypotheses": "行内互异保证每一个保留的分母非零。重标会同时重标求和和乘积的索引。",
+      "nonvacuity": "只含零节点的单节点行在任一实点的勒贝格函数等于一，可直接从定义代入。",
+      "quantifiers": "外层和式遍历每个 k。对该 k，内层乘积遍历同一行所有与 k 不同的 j。",
+      "scope_and_credit": "Zenodo v9 桥接文件第 17 至 25 行给出同一个有限积公式，并与归档的 Lagrange.basis 定义相连。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "负一和正一都在见证域外。零属于见证域，且各行都可以对零求值。",
+      "clause": "fixed-interior-point",
+      "conclusion": "任意阈值之后的成功行共同使用已经选定的评估点，因此逐行更换点无法给出见证。",
+      "definitions": "Set.Ioo 的成员关系给出负一严格小于 t 且 t 严格小于正一，t 是同一个实数。",
+      "dependencies": "印本第 68 页先写 there is an x0 in (−1,+1)，然后才要求无穷多个 n。归档用内点子类型表达相同域。",
+      "hypotheses": "见证点的唯一位置约束是属于开区间。即使它等于某行的节点，该行函数也已经定义。",
+      "nonvacuity": "内点子类型含零，因此 v9 桥接声明在该子类型中的稠密集必有成员，其中每个成员都附带相应常数。",
+      "quantifiers": "对一个已经满足行假设的数组先取见证 t，再取常数并量化尾部阈值及行号。",
+      "scope_and_credit": "原文的固定点提问得到定理 1(i) 的稠密性结论。式（7）另有几乎处处的量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "C 为零或负数时公式仍有定义。若一个 C 可以作见证，所有比它大的实数也可以作见证。",
+      "clause": "bounded-additive-loss",
+      "conclusion": "目标要求一个有限的 C 就能使固定点处的下界在任意远的行成立。",
+      "definitions": "C 是加性亏损，在对数项之后相减。把 C 增大为正数会放宽严格比较，故可用任意实数形式。",
+      "dependencies": "1968 年第 68 页未规定 c 的依赖。Tao v3 评注 1.12 明示点依赖的歧义，Zenodo 定理 1(i) 给出逐点常数。",
+      "hypotheses": "题面显式采用原印本允许的逐点读法。数组和所选点可以参与选取 C，行号不参与。",
+      "nonvacuity": "一个 C 的存在不会仅因允许自由取实数便成立。如果该点的函数值减对数项趋于负无穷，则任意固定 C 最终失效。",
+      "quantifiers": "存在量词 C 在数组及内点之后、任意阈值 N 之前，所以选定的实数贯穿成功行。",
+      "scope_and_credit": "1961 年绝对常数约定对应更强的跨数组命题。Zenodo 配套定理给出该版本的否证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "只需看阈值至少为二的尾部，因而零行的对数约定和 n 等于一时的零对数对结论无影响。",
+      "clause": "strict-logarithmic-inequality",
+      "conclusion": "原式的函数值严格大于下界，对应 Lean 中下界严格小于函数值。等于下界的行不提供见证。",
+      "definitions": "Real.log 是自然对数，n 先从自然数转成实数。系数是二除以圆周率，加性常数被减去。",
+      "dependencies": "印本第 68 页、两种语言的显示公式和 Zenodo 桥接第一合取项均使用相同系数、减号及严格比较。",
+      "hypotheses": "比较使用合规的第 n 行在固定内点的值。该式无需另加收敛性、节点间隔或跨行条件。",
+      "nonvacuity": "有限个小行即便碰巧符合严格比较，也无法为选在这些行之后的阈值给出所需行。",
+      "quantifiers": "固定点和常数以后，在每个选中的行规模 n 上比较该行的函数值与同一个形式的对数下界。",
+      "scope_and_credit": "Tao 的先前推论对给定的发散亏损成立。v9 定理 1(i) 实现同一系数下的有限亏损。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "丢掉任意有限个行号不改变是否与每个尾部相交。相同理由排除对空行的依赖。",
+      "clause": "infinitely-many-row-sizes",
+      "conclusion": "成功的行有任意大指标，允许稀疏子序列。原句所求的无穷多行在此得到完整表达。",
+      "definitions": "自然数中一个成立行的集合是无限集，当且仅当它与每个自然数尾部都有交集。",
+      "dependencies": "归档证明用 Frequently atTop，按自然数的尾区间基展开给出当前全称阈值和存在行的写法。",
+      "hypotheses": "选阈值和行号时继续使用同一个点和同一个常数，行号可以随阈值改变。",
+      "nonvacuity": "有限个成功指标有共同上界。把 N 取成该上界的后继，有限集合没有一行可用。",
+      "quantifiers": "任意自然数阈值 N 后，存在一行 n 满足 N ≤ n，且该行同时满足严格比较。",
+      "scope_and_credit": "第 68 页原句写明 infinitely many values of n，v9 定理第一部分保留同一频率。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e60380e956a94b46a47b426be5c3c9ee336b3ca87e39ce3c16c9b360f689bb2e",
+  "repository": "lean4human/L4H-20261214-004831-AAD2-PointwiseLogarithmicLowerBoundForLebesgueFunctions",
+  "reviewer_operation": "site-review-cXn5EapzQVtdwhvpqX7l4R0eyKCVtYRA9riKIrkAdPA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1968 年原印本第 67 页定义逐行任意选取的互异闭区间节点数组，第 68 页在式（7）后询问固定内点处的加性损失下界能否在无穷多行严格成立。原句未限定 c 的依赖，本题完整封装允许依数组和所选点取有限常数的读法。排序仅重标有限和与乘积，空行仅延拓正整数行，无界尾部对应无穷多规模。证明 wishpool_target_prop 就给出每个合规数组的内点与亏损。证明其否定就给出一个合规数组，使每个内点和每个常数都有一个尾部，其各行函数值均小于或等于相应下界。归档显式三角阵列定理的第一个合取项覆盖整个目标，并提供正向推导。",
+  "source_digest": "7a8d6a734db273b56b98fa28db9d27faf18ac22ff959b6adbe313a827f9a855b",
+  "target_id": "proposition"
+}

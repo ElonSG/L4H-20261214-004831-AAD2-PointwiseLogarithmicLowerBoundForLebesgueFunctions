@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The rows of this triangular array may be chosen independently.",
+      "id": "arbitrary-triangular-array",
+      "lean_fragment": "∀ X : (n : ℕ) → Fin n → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，在 $[-1,1]$ 中选取 $n$ 个两两不同的实数节点 $x_{n,1},\\ldots,x_{n,n}$。",
+      "id": "distinct-nodes-in-closed-interval",
+      "lean_fragment": "  (∀ n, Function.Injective (X n)) →\n  (∀ n i, X n i ∈ Set.Icc (-1 : ℝ) 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ell_{n,k}(x)=\\prod_{\\substack{1\\le j\\le n\\\\j\\ne k}}\\frac{x-x_{n,j}}{x_{n,k}-x_{n,j}},\n\\qquad\nL_n(x)=\\sum_{k=1}^{n}\\left|\\ell_{n,k}(x)\\right|.",
+      "id": "lagrange-products-and-lebesgue-sum",
+      "lean_fragment": "let lebesgue : (n : ℕ) → (Fin n → ℝ) → ℝ → ℝ :=\n  fun n row t =>\n    Finset.sum (Finset.univ : Finset (Fin n)) (fun k =>\n      abs (Finset.prod ((Finset.univ : Finset (Fin n)).erase k)\n        (fun j => (t - row j) / (row k - row j))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意插值节点三角阵列，是否都存在一个固定内点 $x\\in(-1,1)$",
+      "id": "fixed-interior-point",
+      "lean_fragment": "∃ t ∈ Set.Ioo (-1 : ℝ) 1,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "和一个可依赖阵列及 $x$ 的实常数 $C$",
+      "id": "bounded-additive-loss",
+      "lean_fragment": "∃ C : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_n(x)>\\frac{2}{\\pi}\\log n-C",
+      "id": "strict-logarithmic-inequality",
+      "lean_fragment": "(2 / Real.pi) * Real.log (n : ℝ) - C < lebesgue n (X n) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "holds for infinitely many row sizes $n$?",
+      "id": "infinitely-many-row-sizes",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7a6f57a95a7118d77c6df4ae2dc7617f43dde1a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records independent interpolation rows, one fixed interior point, and a finite additive loss allowed to depend on the array and the point. It expresses infinitely many successes by requiring a qualifying row beyond every threshold.",
+      "credit": "Paul Erdős posed the question on page 68 of his 1968 paper. The fixed ninth Zenodo version lists its creator as Anonymous and gives a positive answer in the first part of Theorem 1.",
+      "motivation": "A large Lebesgue function somewhere in each row allows the evaluation point to move. This question asks whether one interior point retains the sharp logarithmic lower bound along infinitely many rows of every interpolation array.",
+      "statement": "Does every triangular array of interpolation nodes admit a fixed point $x\\in(-1,1)$ and a real constant $C$, allowed to depend on the array and on $x$, such that\n\n$$\nL_n(x)>\\frac{2}{\\pi}\\log n-C\n$$\n\nholds for infinitely many row sizes $n$?",
+      "title": "Erdős Problem 1132 — Pointwise Logarithmic Lower Bound for Lebesgue Functions"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确了独立的插值行、固定内点及可随数组和点选取的有限加性亏损。每个阈值之后都须有一行符合严格下界，对应无穷多行。",
+      "credit": "保罗·埃尔德什在 1968 年论文第 68 页提出这个问题。Zenodo 固定第 9 版以匿名署名收录了正向解答，见定理 1 的第一部分。",
+      "motivation": "每一行都可在不同位置取得很大的勒贝格函数值。此问要求对任意插值节点阵列，在同一个固定内点的无穷多行保持尖锐的对数下界。",
+      "statement": "对任意插值节点三角阵列，是否都存在一个固定内点 $x\\in(-1,1)$ 和一个可依赖阵列及 $x$ 的实常数 $C$，使得\n\n$$\nL_n(x)>\\frac{2}{\\pi}\\log n-C\n$$\n\n对无穷多个行大小 $n$ 成立？",
+      "title": "埃尔德什第 1132 题：勒贝格函数在固定内点的对数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-004831-AAD2-PointwiseLogarithmicLowerBoundForLebesgueFunctions",
+  "review_scope": {
+    "boundary_cases": "自然数零对应唯一空行。单节点行的基函数取空积一。结论只依赖任意远的行，所以没有额外的有限前缀要求。",
+    "correspondence": {
+      "conclusion": "对每个合规数组均取一个固定内点和一个实常数，使勒贝格函数值严格超过二除以圆周率乘行号的自然对数再减该常数，且成立行无穷多。",
+      "correspondence": "Fin n 和行内单射分别表达行长与互异。Icc 用于节点，Ioo 用于见证点。全称尾部阈值对应无穷多行。重排行内编号不改变函数。",
+      "definitions": "勒贝格函数为同一行全部拉格朗日基函数值的绝对值之和。基函数乘积排除自身索引，逐行取值。",
+      "hypotheses": "每个正整数 n 对应 n 个互异实节点，节点可落在负一和正一，也可在其间。原文用升序编号，题面允许逐行独立编号。",
+      "reviewer": "site-review-cXn5EapzQVtdwhvpqX7l4R0eyKCVtYRA9riKIrkAdPA",
+      "scope": "本条登记 1968 年原问的逐点有限常数读法。式（7）的几乎处处问、1961 年的统一绝对常数问和索引中的嵌套节点特例各有独立的覆盖范围。",
+      "source_statement": "Paul Erdős，Mathematica (Cluj) 10 (33) 第 1 期（1968 年），印本第 68 页式（7）后以 It would be of interest to know 起首的加性下界提问。印本第 67 页给出点组。"
+    },
+    "dependencies": "印本第 65、67、68 页分别给出基函数、点组与提问。Mathlib 提供有限索引、实函数和区间表示。Zenodo v9 的显式三角阵列声明给出完整外部正解。",
+    "domains": "行规模和尾部阈值为自然数，行内为 Fin n，节点及见证点为实数。节点允许落在闭区间边界，见证点位于对应的开区间，C 是实数。",
+    "nonvacuity": "每行可选 n 个互异等距内点，见证区间含零。任意行阈值的要求阻止少数小行代替无穷多次成立。",
+    "preparer": "site-publication-d7a6f57a95a7118d77c6df4ae2dc7617f43dde1a",
+    "reviewer": "site-review-cXn5EapzQVtdwhvpqX7l4R0eyKCVtYRA9riKIrkAdPA",
+    "source_sha256": "7a8d6a734db273b56b98fa28db9d27faf18ac22ff959b6adbe313a827f9a855b",
+    "target_digest": "2c434a4a6de38c4cf0488fcec0f8d307d8fdf04a5d1d5f4fbde98f99df740954"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 68, the additive-bound question after equation (7), with the point group defined on p. 67",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the bounded-loss question for triangular arrays. The 1968 passage leaves the dependence of the additive constant unspecified.",
+    "revision": "d7a6f57a95a7118d77c6df4ae2dc7617f43dde1a",
+    "sha256": "7a8d6a734db273b56b98fa28db9d27faf18ac22ff959b6adbe313a827f9a855b"
+  },
+  "source_digest": "7a8d6a734db273b56b98fa28db9d27faf18ac22ff959b6adbe313a827f9a855b",
+  "sources": {
+    "README.md": {
+      "sha256": "7a8d6a734db273b56b98fa28db9d27faf18ac22ff959b6adbe313a827f9a855b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet lebesgue : (n : ℕ) → (Fin n → ℝ) → ℝ → ℝ :=\n  fun n row t =>\n    Finset.sum (Finset.univ : Finset (Fin n)) (fun k =>\n      abs (Finset.prod ((Finset.univ : Finset (Fin n)).erase k)\n        (fun j => (t - row j) / (row k - row j))))\n∀ X : (n : ℕ) → Fin n → ℝ,\n  (∀ n, Function.Injective (X n)) →\n  (∀ n i, X n i ∈ Set.Icc (-1 : ℝ) 1) →\n  ∃ t ∈ Set.Ioo (-1 : ℝ) 1, ∃ C : ℝ,\n    ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧\n      (2 / Real.pi) * Real.log (n : ℝ) - C < lebesgue n (X n) t\n)\n",
+    "state": "preparing",
+    "target_digest": "2c434a4a6de38c4cf0488fcec0f8d307d8fdf04a5d1d5f4fbde98f99df740954"
+  },
+  "target_id": "proposition"
+}
