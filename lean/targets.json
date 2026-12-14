@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-004831-AAD2-PointwiseLogarithmicLowerBoundForLebesgueFunctions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2c434a4a6de38c4cf0488fcec0f8d307d8fdf04a5d1d5f4fbde98f99df740954",
+      "source": {
+        "revision": "c6e2d4448f948186b50030f8c947240178b85fb8",
+        "path": "README.md",
+        "sha256": "57a8809c4b10f6e532aa2ef280a17d1b08c5133378b3c399eb7e23220336d226",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 68, the additive-bound question after equation (7), with the point group defined on p. 67",
+        "prior_credit": "Paul Erdős posed the bounded-loss question for triangular arrays. The 1968 passage leaves the dependence of the additive constant unspecified."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every triangular array of interpolation nodes admit a fixed point $x\\in(-1,1)$ and a real constant $C$, allowed to depend on the array and on $x$, such that\n\n$$\nL_n(x)>\\frac{2}{\\pi}\\log n-C\n$$\n\nholds for infinitely many row sizes $n$?",
+          "title": "Erdős Problem 1132 — Pointwise Logarithmic Lower Bound for Lebesgue Functions",
+          "value": "This target makes precise the recurring sharp logarithmic bound at one fixed interior point for every interpolation array."
+        },
+        "zh": {
+          "statement": "对任意插值节点三角阵列，是否都存在一个固定内点 $x\\in(-1,1)$ 和一个可依赖阵列及 $x$ 的实常数 $C$，使得\n\n$$\nL_n(x)>\\frac{2}{\\pi}\\log n-C\n$$\n\n对无穷多个行大小 $n$ 成立？",
+          "title": "埃尔德什第 1132 题：勒贝格函数在固定内点的对数下界",
+          "value": "把任意插值节点阵列在一个固定内点反复达到的尖锐对数下界写成可检验的命题。"
+        }
+      }
+    }
+  }
 }
